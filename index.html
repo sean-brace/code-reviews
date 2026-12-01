@@ -744,7 +744,7 @@
               encodeURIComponent(jql) +
               "&maxResults=" +
               chunk.length +
-              "&fields=summary,priority,duedate,status,customfield_10006",
+              "&fields=summary,priority,duedate,status,customfield_10006,customfield_10120",
             cfg.email,
             cfg.jiraToken
           );
@@ -758,6 +758,7 @@
               dueDate: issue.fields?.duedate || null,
               status: issue.fields?.status?.name || null,
               risk: issue.fields?.customfield_10006?.value || null,
+              qaMethod: issue.fields?.customfield_10120?.value || null,
             });
           }
         }
@@ -867,6 +868,8 @@
                   : '<span class="muted">—</span>') +
                 "</td>"
               : "";
+            const qaMethodCell =
+              "<td>" + (jira?.qaMethod ? escapeHtml(jira.qaMethod) : '<span class="muted">—</span>') + "</td>";
             const due = formatDue(jira?.dueDate);
             const authorCell = showAuthor
               ? "<td class=\"col-author\">" + escapeHtml(pr.author) + "</td>"
@@ -886,6 +889,7 @@
               priority +
               "</td>" +
               riskCell +
+              qaMethodCell +
               '<td><span class="due' +
               (due.overdue ? " overdue" : "") +
               '">' +
@@ -903,7 +907,7 @@
           authorHeader +
           "<th>Jira</th><th>Priority</th>" +
           riskHeader +
-          "<th>Due</th><th>Updated</th></tr></thead><tbody>" +
+          "<th>QA method</th><th>Due</th><th>Updated</th></tr></thead><tbody>" +
           rows +
           "</tbody></table>"
         );
